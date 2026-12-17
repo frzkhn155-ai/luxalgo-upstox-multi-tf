@@ -1,1 +1,210 @@
-PLACEHOLDER
+name: LuxAlgo Multi-TF Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'paper or live'
+        type: choice
+        options:
+          - paper
+          - live
+        required: true
+        default: paper
+      qty:
+        description: 'Quantity per timeframe'
+        type: string
+        required: true
+        default: '65'
+      intervals:
+        description: 'Comma-separated intervals (e.g. 3,5,15)'
+        type: string
+        required: true
+        default: '3,5,15'
+      pece_mode:
+        description: 'PE-CE direction filter'
+        type: choice
+        options:
+          - filter
+          - shadow
+          - off
+        required: true
+        default: filter
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: write
+
+jobs:
+  luxalgo-multi:
+    name: Run Multi-TF Engine
+    runs-on: ubuntu-latest
+    # GitHub-hosted runners hard-cap at 6h; leave a small buffer so force-exit can finish.
+    timeout-minutes: 370
+
+    steps:
+      # ── 0. MARKET PRE-CHECK ──────────────────────────────────────────────
+      - name: Market pre-check
+        id: precheck
+        env:
+          TZ: Asia/Kolkata
+          UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
+        run: |
+          set +e
+          NOW_DOW=$(date +%u)      # 1=Mon ... 6=Sat 7=Sun
+          NOW_HM=$(date +%H:%M)
+          NOW_FULL=$(date '+%Y-%m-%d %H:%M:%S %Z')
+          echo "🕐 Current time (IST): $NOW_FULL"
+
+          SHOULD_RUN=true
+          REASON=""
+
+          if [ "$NOW_DOW" -ge 6 ]; then
+            SHOULD_RUN=false
+            REASON="Weekend (day-of-week=$NOW_DOW) — market closed"
+          fi
+
+          # Allow start from 09:05 so the process is warm by 09:15.
+          # Stop accepting new starts after 14:30 (entry cutoff); existing runs continue.
+          if [ "$SHOULD_RUN" = "true" ]; then
+            if [[ "$NOW_HM" < "09:05" || "$NOW_HM" > "14:30" ]]; then
+              SHOULD_RUN=false
+              REASON="Outside start window 09:05-14:30 IST (now $NOW_HM)"
+            fi
+          fi
+
+          if [ "$SHOULD_RUN" = "true" ] && [ -n "$UPSTOX_TOKEN" ]; then
+            RESP=$(curl -s -m 10 -H "Authorization: Bearer $UPSTOX_TOKEN" \
+                   -H "Accept: application/json" \
+                   "https://api.upstox.com/v2/market/status/NSE")
+            STATUS=$(echo "$RESP" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('data',{}).get('status','UNKNOWN'))" 2>/dev/null)
+            [ -z "$STATUS" ] && STATUS="UNKNOWN"
+            echo "📡 Upstox market status API → $STATUS"
+            if [ "$STATUS" = "CLOSED" ]; then
+              SHOULD_RUN=false
+              REASON="Upstox reports market CLOSED (holiday or after-hours)"
+            fi
+          else
+            echo "ℹ️  Skipping Upstox holiday API check (no token / will rely on weekday+time gates)"
+          fi
+
+          echo "should_run=$SHOULD_RUN" >> "$GITHUB_OUTPUT"
+          echo "reason=$REASON" >> "$GITHUB_OUTPUT"
+
+          if [ "$SHOULD_RUN" = "true" ]; then
+            echo -e "\033[1;32m✅ PRE-CHECK PASSED — proceeding\033[0m"
+          else
+            echo -e "\033[1;31m⛔ PRE-CHECK FAILED — $REASON\033[0m"
+          fi
+
+      - name: Checkout repository
+        if: steps.precheck.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        if: steps.precheck.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        if: steps.precheck.outputs.should_run == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Validate inputs
+        if: steps.precheck.outputs.should_run == 'true'
+        env:
+          MODE: ${{ inputs.mode }}
+          QTY: ${{ inputs.qty }}
+        run: |
+          case "$MODE" in
+            paper|live) ;;
+            *) echo "Invalid mode: $MODE" >&2; exit 1 ;;
+          esac
+          python -c 'import sys; n = int(sys.argv[1]); sys.exit(0 if 0 < n <= 100000 else 1)' "$QTY"
+
+      - name: Check UPSTOX_TOKEN
+        if: steps.precheck.outputs.should_run == 'true'
+        env:
+          UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
+        run: |
+          if [ -z "$UPSTOX_TOKEN" ]; then
+            echo "❌ UPSTOX_TOKEN secret is empty. Add it under Settings → Secrets → Actions."
+            echo "   Final's workflow can sync it at the end of its run; start Final first if needed."
+            exit 1
+          fi
+          echo "✅ UPSTOX_TOKEN is set (length: ${#UPSTOX_TOKEN} chars)"
+
+      - name: Run multi-TF engine
+        if: steps.precheck.outputs.should_run == 'true'
+        env:
+          UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
+          UPSTOX_PROXY_URL: ${{ secrets.UPSTOX_PROXY_URL }}
+          HTTPS_PROXY: ${{ secrets.UPSTOX_PROXY_URL }}
+          HTTP_PROXY: ${{ secrets.UPSTOX_PROXY_URL }}
+          TZ: Asia/Kolkata
+          MODE: ${{ inputs.mode }}
+          QTY: ${{ inputs.qty }}
+          INTERVALS: ${{ inputs.intervals }}
+          PECE_MODE: ${{ inputs.pece_mode }}
+        run: |
+          set -o pipefail
+          # If a proxy is configured, requests will pick it up via HTTPS_PROXY.
+          # Live orders without a residential/Indian IP often hit UDAPI1154.
+          EXTRA=()
+          if [ -n "${UPSTOX_PROXY_URL:-}" ]; then
+            echo "🔒 Proxy configured for Upstox API calls"
+          else
+            echo "ℹ️  No UPSTOX_PROXY_URL secret — live orders may be blocked by geo/IP checks"
+          fi
+
+          python -u luxalgo_upstox_multi_tf.py \
+            --mode "$MODE" \
+            --qty "$QTY" \
+            --intervals "$INTERVALS" \
+            --pece-mode "$PECE_MODE" \
+            2>&1 | tee luxalgo_console.log
+
+      - name: Commit session logs
+        if: always() && steps.precheck.outputs.should_run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in luxalgo_live_production_multi.log luxalgo_console.log \
+                   bot_state_multi.json pece_samples.csv signal_log.csv; do
+            [ -f "$f" ] && git add -f "$f"
+          done
+          if git diff --staged --quiet; then
+            echo "ℹ️  No log files changed — skipping commit."
+          else
+            git commit -m "logs: multi-tf session $(date +'%Y-%m-%d') [run ${{ github.run_id }}]"
+            git push
+            echo "✅ Logs committed and pushed."
+          fi
+
+      - name: Upload run logs
+        if: always() && steps.precheck.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: luxalgo-multi-logs-${{ github.run_id }}
+          path: |
+            luxalgo_live_production_multi.log
+            luxalgo_console.log
+            bot_state_multi.json
+            pece_samples.csv
+            signal_log.csv
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Run summary
+        if: always()
+        run: |
+          if [ "${{ steps.precheck.outputs.should_run }}" = "true" ]; then
+            echo "✅ Pre-check passed — multi-TF bot ran this session."
+          else
+            echo "⛔ Pre-check SKIPPED this run."
+            echo "   Reason: ${{ steps.precheck.outputs.reason }}"
+          fi
