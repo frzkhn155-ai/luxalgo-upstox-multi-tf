@@ -126,17 +126,28 @@ jobs:
           esac
           python -c 'import sys; n = int(sys.argv[1]); sys.exit(0 if 0 < n <= 100000 else 1)' "$QTY"
 
-      - name: Check UPSTOX_TOKEN
+      - name: Validate UPSTOX_TOKEN with Upstox
         if: steps.precheck.outputs.should_run == 'true'
         env:
           UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
         run: |
+          set -euo pipefail
           if [ -z "$UPSTOX_TOKEN" ]; then
-            echo "❌ UPSTOX_TOKEN secret is empty. Add it under Settings → Secrets → Actions."
-            echo "   Final's workflow can sync it at the end of its run; start Final first if needed."
+            echo "❌ UPSTOX_TOKEN secret is empty. Add a valid token under Settings → Secrets → Actions."
             exit 1
           fi
-          echo "✅ UPSTOX_TOKEN is set (length: ${#UPSTOX_TOKEN} chars)"
+
+          HTTP_CODE=$(curl -sS -o /dev/null -w '%{http_code}' -m 15 \
+            -H "Accept: application/json" \
+            -H "Authorization: Bearer $UPSTOX_TOKEN" \
+            https://api.upstox.com/v2/user/profile || true)
+
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "❌ Upstox rejected the token or the validation request failed (HTTP $HTTP_CODE)."
+            echo "   No bot process will be started. Refresh UPSTOX_TOKEN and retry."
+            exit 1
+          fi
+          echo "✅ Upstox token validated successfully. Token value was not logged."
 
       - name: Run multi-TF engine
         if: steps.precheck.outputs.should_run == 'true'
