@@ -37,6 +37,13 @@ env:
 permissions:
   contents: write
 
+# Multi-TF is a pure token CONSUMER: it never generates, refreshes or syncs
+# Upstox tokens (Final is the sole token authority). This group only
+# serializes Multi-TF's own runs so they queue instead of overlapping.
+concurrency:
+  group: luxalgo-multi-tf
+  cancel-in-progress: false
+
 jobs:
   luxalgo-multi:
     name: Run Multi-TF Engine
@@ -142,12 +149,33 @@ jobs:
             -H "Authorization: Bearer $UPSTOX_TOKEN" \
             https://api.upstox.com/v2/user/profile || true)
 
-          if [ "$HTTP_CODE" != "200" ]; then
-            echo "❌ Upstox rejected the token or the validation request failed (HTTP $HTTP_CODE)."
-            echo "   No bot process will be started. Refresh UPSTOX_TOKEN and retry."
-            exit 1
-          fi
-          echo "✅ Upstox token validated successfully. Token value was not logged."
+          # Fail-safe classification — a 403 does NOT confirm token validity,
+          # and inconclusive responses are never treated as valid.
+          case "$HTTP_CODE" in
+            200)
+              echo "✅ Upstox token validated successfully. Token value was not logged."
+              ;;
+            401)
+              echo "❌ Upstox rejected the token (HTTP 401): it is expired or invalid."
+              echo "   Multi-TF never generates tokens. Run 'Final → Upstox Trading Bot' "
+              echo "   first to refresh the shared UPSTOX_TOKEN secret, then retry."
+              exit 1
+              ;;
+            403)
+              echo "❌ Token validity NOT confirmed (HTTP 403 / UDAPI1154): Upstox IP "
+              echo "   whitelist restriction blocked the profile validation check."
+              echo "   This is an IP-configuration problem, not proof the token is valid "
+              echo "   or invalid. Check the app's static-IP whitelist / proxy settings "
+              echo "   (account.upstox.com/developer/apps), then retry. No bot was started."
+              exit 1
+              ;;
+            *)
+              echo "❌ Token validation inconclusive (HTTP $HTTP_CODE or request failed)."
+              echo "   Validity was not assumed. Check network/Upstox API health and retry."
+              echo "   No bot process was started."
+              exit 1
+              ;;
+          esac
 
       - name: Run multi-TF engine
         if: steps.precheck.outputs.should_run == 'true'
