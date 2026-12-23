@@ -1,345 +1,42 @@
-2026-12-23 09:05:19,090 [INFO] Loaded 2310 1-minute bars for pre-warming (historical 2310, intraday 0, today 0). Last bar: 2026-12-22 15:39
-2026-12-23 09:05:19,104 [INFO] === MULTI-TIMEFRAME BOT STARTED [PAPER] ===
-2026-12-23 09:05:19,104 [INFO] Strategies: BREAKOUTS + SUPPORT/RESISTANCE BOUNCES
-2026-12-23 09:05:19,104 [INFO] [3m] SL 15.0% | BE +6.0% | Trail +8.0% (giveback 20.0%) | Qty 65 | Lookback 14
-2026-12-23 09:05:19,104 [INFO] [5m] SL 20.0% | BE +8.0% | Trail +11.0% (giveback 22.0%) | Qty 65 | Lookback 14
-2026-12-23 09:05:19,104 [INFO] [15m] SL 25.0% | BE +10.0% | Trail +14.0% (giveback 25.0%) | Qty 65 | Lookback 14
-2026-12-23 09:05:19,104 [INFO] Each timeframe holds its own position independently.
-2026-12-23 09:05:19,104 [INFO] PE-CE direction filter: FILTER | lookback 10m | min |slope| 0 | applies to all | on missing data: block | expiry: nearest | poll 30s
-2026-12-23 09:15:04,435 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1)
-2026-12-23 09:15:19,361 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:15:19,362 [WARNING] PE-CE: snapshot failed (consecutive failures: 1)
-2026-12-23 09:15:25,376 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 10)
-2026-12-23 09:15:47,884 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 20)
-2026-12-23 09:15:49,604 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:16:10,461 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 30)
-2026-12-23 09:16:19,854 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:16:32,878 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 40)
-2026-12-23 09:16:50,103 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:16:55,294 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 50)
-2026-12-23 09:17:17,645 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 60)
-2026-12-23 09:17:20,348 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:17:39,971 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 70)
-2026-12-23 09:17:50,591 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:18:02,533 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 80)
-2026-12-23 09:18:20,837 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:18:25,447 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 90)
-2026-12-23 09:18:47,810 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 100)
-2026-12-23 09:18:51,086 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:19:10,265 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 110)
-2026-12-23 09:19:21,330 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:19:32,609 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 120)
-2026-12-23 09:19:51,580 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:19:51,581 [WARNING] PE-CE: snapshot failed (consecutive failures: 10)
-2026-12-23 09:19:54,988 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 130)
-2026-12-23 09:20:17,343 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 140)
-2026-12-23 09:20:21,835 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:20:39,746 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 150)
-2026-12-23 09:20:52,076 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:21:02,059 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 160)
-2026-12-23 09:21:22,325 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:21:24,369 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 170)
-2026-12-23 09:21:46,710 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 180)
-2026-12-23 09:21:52,580 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:22:09,057 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 190)
-2026-12-23 09:22:22,823 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:22:31,551 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 200)
-2026-12-23 09:22:53,061 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:22:53,871 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 210)
-2026-12-23 09:23:16,233 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 220)
-2026-12-23 09:23:23,310 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:23:38,582 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 230)
-2026-12-23 09:23:53,566 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:24:00,923 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 240)
-2026-12-23 09:24:23,254 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 250)
-2026-12-23 09:24:23,817 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:24:45,640 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 260)
-2026-12-23 09:24:54,068 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:24:54,069 [WARNING] PE-CE: snapshot failed (consecutive failures: 20)
-2026-12-23 09:25:08,039 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 270)
-2026-12-23 09:25:24,329 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:25:30,491 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 280)
-2026-12-23 09:25:52,950 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 290)
-2026-12-23 09:25:54,577 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:26:15,337 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 300)
-2026-12-23 09:26:24,816 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:26:37,723 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 310)
-2026-12-23 09:26:55,074 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:27:00,074 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 320)
-2026-12-23 09:27:22,416 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 330)
-2026-12-23 09:27:25,317 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:27:44,760 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 340)
-2026-12-23 09:27:55,552 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:28:07,604 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 350)
-2026-12-23 09:28:25,795 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:28:29,929 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 360)
-2026-12-23 09:28:52,238 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 370)
-2026-12-23 09:28:56,039 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:29:14,608 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 380)
-2026-12-23 09:29:26,282 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:29:37,363 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 390)
-2026-12-23 09:29:56,523 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:29:56,524 [WARNING] PE-CE: snapshot failed (consecutive failures: 30)
-2026-12-23 09:29:59,719 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 400)
-2026-12-23 09:30:22,151 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 410)
-2026-12-23 09:30:26,776 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:30:44,527 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 420)
-2026-12-23 09:30:57,046 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:31:06,930 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 430)
-2026-12-23 09:31:27,297 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:31:29,310 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 440)
-2026-12-23 09:31:51,710 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 450)
-2026-12-23 09:31:57,560 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:32:14,065 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 460)
-2026-12-23 09:32:27,802 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:32:36,405 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 470)
-2026-12-23 09:32:58,043 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:32:58,844 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 480)
-2026-12-23 09:33:21,176 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 490)
-2026-12-23 09:33:28,288 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:33:43,532 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 500)
-2026-12-23 09:33:58,539 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:34:05,879 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 510)
-2026-12-23 09:34:28,313 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 520)
-2026-12-23 09:34:28,780 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:34:50,659 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 530)
-2026-12-23 09:34:59,019 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:34:59,020 [WARNING] PE-CE: snapshot failed (consecutive failures: 40)
-2026-12-23 09:35:13,070 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 540)
-2026-12-23 09:35:29,271 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:35:35,434 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 550)
-2026-12-23 09:35:57,836 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 560)
-2026-12-23 09:35:59,511 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:36:20,231 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 570)
-2026-12-23 09:36:29,750 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:36:42,604 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 580)
-2026-12-23 09:37:00,003 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:37:04,917 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 590)
-2026-12-23 09:37:27,276 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 600)
-2026-12-23 09:37:30,258 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:37:49,646 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 610)
-2026-12-23 09:38:00,508 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:38:12,505 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 620)
-2026-12-23 09:38:30,748 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:38:34,832 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 630)
-2026-12-23 09:38:57,193 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 640)
-2026-12-23 09:39:01,003 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:39:19,550 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 650)
-2026-12-23 09:39:31,285 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:39:41,881 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 660)
-2026-12-23 09:40:01,538 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:40:01,539 [WARNING] PE-CE: snapshot failed (consecutive failures: 50)
-2026-12-23 09:40:04,231 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 670)
-2026-12-23 09:40:26,626 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 680)
-2026-12-23 09:40:31,781 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:40:48,955 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 690)
-2026-12-23 09:41:02,037 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:41:11,272 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 700)
-2026-12-23 09:41:32,291 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:41:33,616 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 710)
-2026-12-23 09:41:55,913 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 720)
-2026-12-23 09:42:02,544 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:42:18,266 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 730)
-2026-12-23 09:42:32,789 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:42:40,632 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 740)
-2026-12-23 09:43:03,006 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 750)
-2026-12-23 09:43:03,049 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:43:25,372 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 760)
-2026-12-23 09:43:33,470 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:43:47,702 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 770)
-2026-12-23 09:44:03,714 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:44:10,063 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 780)
-2026-12-23 09:44:32,442 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 790)
-2026-12-23 09:44:33,979 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:44:54,832 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 800)
-2026-12-23 09:45:04,223 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:45:04,224 [WARNING] PE-CE: snapshot failed (consecutive failures: 60)
-2026-12-23 09:45:17,310 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 810)
-2026-12-23 09:45:34,461 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:45:39,654 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 820)
-2026-12-23 09:46:02,053 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 830)
-2026-12-23 09:46:04,702 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:46:24,407 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 840)
-2026-12-23 09:46:34,942 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:46:46,726 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 850)
-2026-12-23 09:47:05,178 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:47:09,152 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 860)
-2026-12-23 09:47:31,647 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 870)
-2026-12-23 09:47:35,415 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:47:53,957 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 880)
-2026-12-23 09:48:05,680 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:48:16,280 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 890)
-2026-12-23 09:48:35,932 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:48:40,056 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 900)
-2026-12-23 09:49:02,464 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 910)
-2026-12-23 09:49:06,185 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:49:24,813 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 920)
-2026-12-23 09:49:36,433 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:49:47,156 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 930)
-2026-12-23 09:50:06,668 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:50:06,669 [WARNING] PE-CE: snapshot failed (consecutive failures: 70)
-2026-12-23 09:50:09,539 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 940)
-2026-12-23 09:50:31,927 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 950)
-2026-12-23 09:50:36,920 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:50:54,266 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 960)
-2026-12-23 09:51:07,173 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:51:16,582 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 970)
-2026-12-23 09:51:37,419 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:51:38,960 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 980)
-2026-12-23 09:52:01,315 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 990)
-2026-12-23 09:52:07,658 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:52:23,631 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1000)
-2026-12-23 09:52:37,896 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:52:45,968 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1010)
-2026-12-23 09:53:08,147 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:53:08,340 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1020)
-2026-12-23 09:53:30,698 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1030)
-2026-12-23 09:53:38,410 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:53:53,046 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1040)
-2026-12-23 09:54:08,649 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:54:15,409 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1050)
-2026-12-23 09:54:37,798 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1060)
-2026-12-23 09:54:38,904 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:55:00,152 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1070)
-2026-12-23 09:55:09,140 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:55:09,140 [WARNING] PE-CE: snapshot failed (consecutive failures: 80)
-2026-12-23 09:55:22,507 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1080)
-2026-12-23 09:55:39,383 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:55:45,035 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1090)
-2026-12-23 09:56:07,341 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1100)
-2026-12-23 09:56:09,612 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:56:29,635 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1110)
-2026-12-23 09:56:39,867 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:56:51,950 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1120)
-2026-12-23 09:57:10,131 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:57:14,296 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1130)
-2026-12-23 09:57:36,750 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1140)
-2026-12-23 09:57:40,368 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:57:59,109 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1150)
-2026-12-23 09:58:10,617 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:58:21,429 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1160)
-2026-12-23 09:58:40,862 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:58:43,785 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1170)
-2026-12-23 09:59:06,141 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1180)
-2026-12-23 09:59:11,096 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:59:28,449 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1190)
-2026-12-23 09:59:41,342 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 09:59:50,773 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1200)
-2026-12-23 10:00:11,665 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:00:11,666 [WARNING] PE-CE: snapshot failed (consecutive failures: 90)
-2026-12-23 10:00:13,135 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1210)
-2026-12-23 10:00:35,573 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1220)
-2026-12-23 10:00:41,905 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:00:57,905 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1230)
-2026-12-23 10:01:12,169 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:01:20,274 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1240)
-2026-12-23 10:01:42,410 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:01:42,653 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1250)
-2026-12-23 10:02:05,437 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1260)
-2026-12-23 10:02:12,667 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:02:27,778 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1270)
-2026-12-23 10:02:42,907 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:02:50,106 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1280)
-2026-12-23 10:03:12,497 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1290)
-2026-12-23 10:03:13,162 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:03:34,833 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1300)
-2026-12-23 10:03:43,398 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:03:57,153 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1310)
-2026-12-23 10:04:13,647 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:04:19,462 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1320)
-2026-12-23 10:04:41,784 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1330)
-2026-12-23 10:04:43,893 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:05:04,090 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1340)
-2026-12-23 10:05:14,145 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:05:14,145 [WARNING] PE-CE: snapshot failed (consecutive failures: 100)
-2026-12-23 10:05:26,518 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1350)
-2026-12-23 10:05:44,417 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:05:48,824 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1360)
-2026-12-23 10:06:11,139 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1370)
-2026-12-23 10:06:14,660 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:06:33,882 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1380)
-2026-12-23 10:06:44,908 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:06:56,282 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1390)
-2026-12-23 10:07:15,144 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:07:18,633 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1400)
-2026-12-23 10:07:40,956 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1410)
-2026-12-23 10:07:45,392 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:08:03,299 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1420)
-2026-12-23 10:08:15,649 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:08:25,618 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1430)
-2026-12-23 10:08:45,908 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:08:47,931 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1440)
-2026-12-23 10:09:10,302 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1450)
-2026-12-23 10:09:16,150 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:09:32,612 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1460)
-2026-12-23 10:09:46,402 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:09:54,967 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1470)
-2026-12-23 10:10:16,647 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:10:16,648 [WARNING] PE-CE: snapshot failed (consecutive failures: 110)
-2026-12-23 10:10:17,832 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1480)
-2026-12-23 10:10:40,272 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1490)
-2026-12-23 10:10:46,882 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:11:02,674 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1500)
-2026-12-23 10:11:17,132 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:11:25,047 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1510)
-2026-12-23 10:11:47,380 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:11:47,494 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1520)
-2026-12-23 10:12:09,908 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1530)
-2026-12-23 10:12:17,627 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:12:32,252 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1540)
-2026-12-23 10:12:47,885 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:12:54,598 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1550)
-2026-12-23 10:13:16,963 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1560)
-2026-12-23 10:13:18,125 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:13:39,274 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1570)
-2026-12-23 10:13:48,365 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:14:01,638 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1580)
-2026-12-23 10:14:18,607 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:14:23,953 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1590)
-2026-12-23 10:14:46,396 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1600)
-2026-12-23 10:14:48,864 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:15:08,795 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1610)
-2026-12-23 10:15:19,107 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:15:19,108 [WARNING] PE-CE: snapshot failed (consecutive failures: 120)
-2026-12-23 10:15:31,157 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1620)
-2026-12-23 10:15:49,358 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:15:53,483 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1630)
-2026-12-23 10:16:15,845 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1640)
-2026-12-23 10:16:19,602 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:16:38,208 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1650)
-2026-12-23 10:16:49,845 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:17:00,553 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1660)
-2026-12-23 10:17:20,484 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:17:22,933 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1670)
-2026-12-23 10:17:45,267 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1680)
-2026-12-23 10:17:50,737 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:18:07,635 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1690)
-2026-12-23 10:18:20,971 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:18:29,959 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1700)
-2026-12-23 10:18:51,237 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:18:52,303 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1710)
-2026-12-23 10:19:14,784 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1720)
-2026-12-23 10:19:21,482 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:19:37,093 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1730)
-2026-12-23 10:19:51,723 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:19:59,520 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1740)
-2026-12-23 10:20:21,848 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1750)
-2026-12-23 10:20:21,997 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:20:21,998 [WARNING] PE-CE: snapshot failed (consecutive failures: 130)
-2026-12-23 10:20:44,338 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1760)
-2026-12-23 10:20:52,244 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:21:06,707 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1770)
-2026-12-23 10:21:22,485 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:21:29,046 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1780)
-2026-12-23 10:21:51,346 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1790)
-2026-12-23 10:21:52,742 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:22:13,685 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1800)
-2026-12-23 10:22:22,978 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:22:35,988 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1810)
-2026-12-23 10:22:53,220 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:22:58,306 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1820)
-2026-12-23 10:23:20,656 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1830)
-2026-12-23 10:23:23,463 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:23:42,985 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1840)
-2026-12-23 10:23:53,695 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
-2026-12-23 10:24:05,317 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1850)
+2026-12-23 10:25:45,759 [INFO] Loaded 2380 1-minute bars for pre-warming (historical 2310, intraday 70, today 70). Last bar: 2026-12-23 10:24
+2026-12-23 10:25:45,779 [INFO] === MULTI-TIMEFRAME BOT STARTED [LIVE] ===
+2026-12-23 10:25:45,779 [INFO] Strategies: BREAKOUTS + SUPPORT/RESISTANCE BOUNCES
+2026-12-23 10:25:45,779 [INFO] [3m] SL 15.0% | BE +6.0% | Trail +8.0% (giveback 20.0%) | Qty 65 | Lookback 14
+2026-12-23 10:25:45,779 [INFO] [5m] SL 20.0% | BE +8.0% | Trail +11.0% (giveback 22.0%) | Qty 65 | Lookback 14
+2026-12-23 10:25:45,779 [INFO] [15m] SL 25.0% | BE +10.0% | Trail +14.0% (giveback 25.0%) | Qty 65 | Lookback 14
+2026-12-23 10:25:45,779 [INFO] Each timeframe holds its own position independently.
+2026-12-23 10:25:45,779 [INFO] PE-CE direction filter: FILTER | lookback 10m | min |slope| 0 | applies to all | on missing data: block | expiry: nearest | poll 30s
+2026-12-23 10:25:46,005 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 1)
+2026-12-23 10:25:46,012 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:25:46,013 [WARNING] PE-CE: snapshot failed (consecutive failures: 1)
+2026-12-23 10:26:06,511 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 10)
+2026-12-23 10:26:16,246 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:26:28,805 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 20)
+2026-12-23 10:26:46,496 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:26:51,282 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 30)
+2026-12-23 10:27:13,583 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 40)
+2026-12-23 10:27:16,744 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:27:35,856 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 50)
+2026-12-23 10:27:46,984 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:27:58,135 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 60)
+2026-12-23 10:28:17,220 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:28:20,412 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 70)
+2026-12-23 10:28:42,737 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 80)
+2026-12-23 10:28:47,463 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:29:05,023 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 90)
+2026-12-23 10:29:17,708 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:29:27,818 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 100)
+2026-12-23 10:29:47,944 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:29:50,110 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 110)
+2026-12-23 10:30:12,382 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 120)
+2026-12-23 10:30:18,178 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:30:18,179 [WARNING] PE-CE: snapshot failed (consecutive failures: 10)
+2026-12-23 10:30:34,676 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 130)
+2026-12-23 10:30:48,453 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:30:57,052 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 140)
+2026-12-23 10:31:18,689 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:31:19,420 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 150)
+2026-12-23 10:31:41,740 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 160)
+2026-12-23 10:31:48,924 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
+2026-12-23 10:32:04,046 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 170)
+2026-12-23 10:32:19,155 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
