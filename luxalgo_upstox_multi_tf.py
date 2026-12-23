@@ -19,10 +19,8 @@ PE-CE DIRECTION FILTER (added)
       pece_samples.csv  the live PE-CE series (also restores today's history after a restart)
       signal_log.csv    every signal that reached the filter, with slope and decision
 
-Token: prefer env UPSTOX_TOKEN (same secret name as other LuxAlgo repos),
-then UPSTOX_ACCESS_TOKEN, then the hardcoded fallback below.
-NOTE: a hardcoded token was requested for this build -- DO NOT commit this file
-to a public repo, and regenerate the token if it ever leaks.
+Token: read only from the UPSTOX_TOKEN environment variable.
+No token is embedded in source code or accepted from a legacy fallback.
 """
 from __future__ import annotations
 import argparse
@@ -55,12 +53,8 @@ SIGNAL_LOG = Path("signal_log.csv")
 STALE_GAP_SEC = 30  # a bar with a tick gap larger than this is considered unreliable
 STALE_SAME_PX = 15  # this many identical consecutive spot polls (~45 s) => frozen quote
 
-# Token resolution: UPSTOX_TOKEN (preferred) -> UPSTOX_ACCESS_TOKEN -> hardcoded fallback
-UPSTOX_ACCESS_TOKEN = (
-    os.environ.get("UPSTOX_TOKEN")
-    or os.environ.get("UPSTOX_ACCESS_TOKEN")
-    or "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIyMkM4REwiLCJqdGkiOiI2YjI0YWNiZDI1NDIxNzZjMzQzZTliZWUiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6dHJ1ZSwiaWF0IjoxNzk3NTY1NjI5LCJpc3MiOiJ1ZGFwaS1nYXRld2F5LXNlcnZpY2UiLCJleHAiOjE3OTc2MzEyMDB9.PBzeFZ0TDTsaIUEiiKQrx5w91vb1Hr2sf8UdRs883jI"
-)
+# Access token is supplied by the workflow secret; never embed credentials here.
+UPSTOX_ACCESS_TOKEN = os.environ.get("UPSTOX_TOKEN", "").strip()
 
 logging.basicConfig(
     level=logging.INFO,
@@ -1222,8 +1216,8 @@ def main():
                         help="Expiry for the PE-CE sums: nearest (default), next, or YYYY-MM-DD "
                              "(consider 'next' on expiry day)")
     parser.add_argument("--token",
-                        default=os.environ.get("UPSTOX_TOKEN") or os.environ.get("UPSTOX_ACCESS_TOKEN") or UPSTOX_ACCESS_TOKEN,
-                        help="Upstox access token (env: UPSTOX_TOKEN preferred, else hardcoded fallback)")
+                        default=UPSTOX_ACCESS_TOKEN,
+                        help="Upstox access token (read from UPSTOX_TOKEN environment variable)")
 
     args = parser.parse_args()
     try:
@@ -1234,8 +1228,7 @@ def main():
         parser.error("No intervals given.")
     if not args.token:
         parser.error(
-            "No Upstox token found. Set the GitHub secret UPSTOX_TOKEN "
-            "(or env UPSTOX_TOKEN / UPSTOX_ACCESS_TOKEN) or pass --token"
+            "No Upstox token found. Set the UPSTOX_TOKEN environment variable or pass --token."
         )
 
     engine = MultiEngine(args)
