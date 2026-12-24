@@ -5,6 +5,8 @@
 
 # Runtime
 bot_state_multi.json
+pece_samples.csv
+signal_log.csv
 *.log
 luxalgo_live_production_multi.log
 
