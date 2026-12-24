@@ -480,3 +480,27 @@
 2026-12-23 10:51:16,957 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 460)
 2026-12-23 10:51:20,243 [WARNING] PE-CE expiry lookup HTTP 401: {"status":"error","errors":[{"errorCode":"UDAPI100050","message":"Invalid token used to access API","propertyPath":null,"invalidValue":null,"error_code":"UDAPI100050","property_path":null,"invalid_val
 2026-12-23 10:51:39,233 [WARNING] Spot LTP HTTP 401: access token invalid or expired (failed polls so far: 470)
+2026-12-24 10:00:25,191 [INFO] Loaded 2355 1-minute bars for pre-warming (historical 2310, intraday 45, today 45). Last bar: 2026-12-24 09:59
+2026-12-24 10:00:25,208 [INFO] === MULTI-TIMEFRAME BOT STARTED [PAPER] ===
+2026-12-24 10:00:25,208 [INFO] Strategies: BREAKOUTS + SUPPORT/RESISTANCE BOUNCES
+2026-12-24 10:00:25,208 [INFO] [3m] SL 15.0% | BE +6.0% | Trail +8.0% (giveback 20.0%) | Qty 65 | Lookback 14
+2026-12-24 10:00:25,208 [INFO] [5m] SL 20.0% | BE +8.0% | Trail +11.0% (giveback 22.0%) | Qty 65 | Lookback 14
+2026-12-24 10:00:25,208 [INFO] [15m] SL 25.0% | BE +10.0% | Trail +14.0% (giveback 25.0%) | Qty 65 | Lookback 14
+2026-12-24 10:00:25,208 [INFO] Each timeframe holds its own position independently.
+2026-12-24 10:00:25,209 [INFO] PE-CE direction filter: FILTER | lookback 10m | min |slope| 0 | applies to all | on missing data: block | expiry: nearest | poll 30s
+2026-12-24 10:00:25,579 [INFO] [3m] Closed bar [09:57]: O: 25386.30 H: 25393.75 L: 25376.80 C: 25386.35
+2026-12-24 10:00:25,581 [INFO] [5m] Closed bar [09:55]: O: 25399.65 H: 25399.80 L: 25376.80 C: 25386.35
+2026-12-24 10:00:25,583 [INFO] [15m] Closed bar [09:45]: O: 25414.05 H: 25415.40 L: 25376.80 C: 25386.35
+2026-12-24 10:00:25,584 [INFO] 🧭 [15m] SUPPORT BREAKDOWN ('B') -> PE: no PE-CE data (no samples yet) => BLOCK
+2026-12-24 10:00:58,408 [INFO] 💓 [HEARTBEAT] Spot: ₹25372.80 | 10:00:58 | 3m: flat | 5m: flat | 15m: flat | PE-CE Δ10m: n/a (building history (<10m of samples))
+2026-12-24 10:01:31,153 [INFO] 💓 [HEARTBEAT] Spot: ₹25367.55 | 10:01:30 | 3m: flat | 5m: flat | 15m: flat | PE-CE Δ10m: n/a (building history (<10m of samples))
+2026-12-24 10:02:03,954 [INFO] 💓 [HEARTBEAT] Spot: ₹25367.90 | 10:02:03 | 3m: flat | 5m: flat | 15m: flat | PE-CE Δ10m: n/a (building history (<10m of samples))
+2026-12-24 10:02:36,764 [INFO] 💓 [HEARTBEAT] Spot: ₹25372.80 | 10:02:36 | 3m: flat | 5m: flat | 15m: flat | PE-CE Δ10m: n/a (building history (<10m of samples))
+2026-12-24 10:03:24,125 [INFO] [3m] Closed bar [10:00]: O: 25385.80 H: 25386.60 L: 25364.45 C: 25372.60
+2026-12-24 10:03:27,403 [INFO] 💓 [HEARTBEAT] Spot: ₹25369.60 | 10:03:27 | 3m: flat | 5m: flat | 15m: flat | PE-CE Δ10m: n/a (building history (<10m of samples))
+2026-12-24 10:04:00,292 [INFO] 💓 [HEARTBEAT] Spot: ₹25368.95 | 10:04:00 | 3m: flat | 5m: flat | 15m: flat | PE-CE Δ10m: n/a (building history (<10m of samples))
+2026-12-24 10:04:33,106 [INFO] 💓 [HEARTBEAT] Spot: ₹25367.35 | 10:04:32 | 3m: flat | 5m: flat | 15m: flat | PE-CE Δ10m: n/a (building history (<10m of samples))
+2026-12-24 10:05:22,758 [WARNING] [5m] Official candle for [10:00] not published yet; using polled bar for it.
+2026-12-24 10:05:22,764 [INFO] [5m] Closed bar [10:00]: O: 25376.15 H: 25377.50 L: 25365.40 C: 25377.50 (polled)
+2026-12-24 10:05:26,054 [INFO] 💓 [HEARTBEAT] Spot: ₹25380.15 | 10:05:25 | 3m: flat | 5m: flat | 15m: flat | PE-CE Δ10m: n/a (building history (<10m of samples))
+2026-12-24 10:05:58,853 [INFO] 💓 [HEARTBEAT] Spot: ₹25388.55 | 10:05:58 | 3m: flat | 5m: flat | 15m: flat | PE-CE Δ10m: n/a (building history (<10m of samples))
